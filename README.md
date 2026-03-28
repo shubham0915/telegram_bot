@@ -21,23 +21,23 @@ The following diagram illustrates the conversation flow and backend logic:
 
 ```mermaid
 graph TD
-    A[User /start] --> B[Bot: Request Job Description]
-    B --> C[User: Uploads JD (PDF/DOCX/HTML)]
-    C --> D{Bot: Validates JD?}
+    A["User /start"] --> B["Bot: Request Job Description"]
+    B --> C["User: Uploads JD (PDF/DOCX/HTML)"]
+    C --> D{"Bot: Validates JD?"}
     D -- No --> B
-    D -- Yes --> E[Bot: Request Resume]
-    E --> F[User: Uploads Resume (PDF)]
-    F --> G{Bot: Validates Resume?}
+    D -- Yes --> E["Bot: Request Resume"]
+    E --> F["User: Uploads Resume (PDF)"]
+    F --> G{"Bot: Validates Resume?"}
     G -- No --> E
-    G -- Yes --> H[Bot: Analyze with Gemini API]
-    H --> I[Bot: Display Score & Feedback]
-    I --> J{Score < 8?}
-    J -- No --> K[End / Restart]
-    J -- Yes --> L[Bot: Ask to Revamp Resume?]
+    G -- Yes --> H["Bot: Analyze with Gemini API"]
+    H --> I["Bot: Display Score & Feedback"]
+    I --> J{"Score < 8?"}
+    J -- No --> K["End / Restart"]
+    J -- Yes --> L["Bot: Ask to Revamp Resume?"]
     L -- User: No --> K
-    L -- User: Yes --> M[Bot: Generate Improved Resume text]
-    M --> N[Bot: Create PDF with fpdf2]
-    N --> O[Bot: Send PDF to User]
+    L -- User: Yes --> M["Bot: Generate Improved Resume text"]
+    M --> N["Bot: Create PDF with fpdf2"]
+    N --> O["Bot: Send PDF to User"]
     O --> K
 ```
 
@@ -49,18 +49,18 @@ This bot is highly available and designed to run seamlessly on an **AWS EC2 inst
 
 ```mermaid
 graph LR
-    User[👤 Telegram User] <-->|Sends/Receives Documents| TS[💬 Telegram Servers]
+    User["👤 Telegram User"] <-->|Sends/Receives Documents| TS["💬 Telegram Servers"]
     
-    subgraph AWS Cloud [☁️ AWS Cloud Environment]
-        subgraph EC2 [💻 EC2 Instance]
-            Bot[🤖 Python Bot App]
-            Parser[📄 Document Parser]
+    subgraph AWS_Cloud ["☁️ AWS Cloud Environment"]
+        subgraph EC2_Instance ["💻 EC2 Instance"]
+            Bot["🤖 Python Bot App"]
+            Parser["📄 Document Parser"]
         end
     end
     
     TS <-->|Long Polling API| Bot
     Bot <-->|Parses PDF/DOCX| Parser
-    Bot <-->|LLM Queries| Gemini[🔮 Google Gemini API]
+    Bot <-->|LLM Queries| Gemini["🔮 Google Gemini API"]
 ```
 
 ### Flow Explanation
