@@ -1,0 +1,7 @@
+python-telegram-bot>=20.0a0
+groq
+PyPDF2
+python-docx
+fpdf2
+python-dotenv
+google-genai
